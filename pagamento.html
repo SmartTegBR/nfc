@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pagamento PIX</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div class="container">
+    <h2>Escaneie o QR Code</h2>
+    <canvas id="qrcode"></canvas>
+    <p id="codigo"></p>
+    <button onclick="copiar()">Copiar chave PIX</button>
+  </div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+<script>
+const urlParams = new URLSearchParams(window.location.search);
+const valor = urlParams.get('valor') || "0.00";
+
+const chave = "98da726d-3996-4f22-87c4-bd103f394a06";
+const nome = "Almir Barbosa dos Santos";
+const cidade = "Itaberaba";
+
+const payload = `PIX|${chave}|${nome}|${cidade}|${valor}`;
+
+document.getElementById("codigo").innerText = payload;
+
+QRCode.toCanvas(document.getElementById('qrcode'), payload);
+
+function copiar(){
+  navigator.clipboard.writeText(chave);
+  alert("Chave PIX copiada!");
+}
+</script>
+</body>
+</html>
